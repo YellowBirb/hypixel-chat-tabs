@@ -18,6 +18,9 @@
 	"entrypoints": {
 		"client": [
 			"yellowbirb.hypixelchattabs.HypixelChatTabsClient"
+		],
+		"modmenu": [
+			"yellowbirb.hypixelchattabs.config.ModMenuIntegration"
 		]
 	},
 	"mixins": [
@@ -31,5 +34,9 @@
 		"minecraft": ">=26.2",
 		"java": ">=25",
 		"fabric-api": "*"
+	},
+	"recommends": {
+		"yet_another_config_lib_v3": ">=${yacl_version}",
+		"modmenu": ">=${modmenu_version}"
 	}
 }

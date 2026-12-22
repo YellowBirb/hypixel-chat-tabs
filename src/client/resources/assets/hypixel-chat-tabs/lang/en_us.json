@@ -1,0 +1,9 @@
+{
+  "yacl3.config.hypixel-chat-tabs:config.category.position": "Position",
+  "yacl3.config.hypixel-chat-tabs:config.horizontalOffset": "Horizontal Offset",
+  "yacl3.config.hypixel-chat-tabs:config.horizontalOffset.desc": "Horizontal distance from the screen edge",
+  "yacl3.config.hypixel-chat-tabs:config.verticalOffset": "Vertical Offset",
+  "yacl3.config.hypixel-chat-tabs:config.verticalOffset.desc": "Vertical distance from the screen edge",
+  "yacl3.config.hypixel-chat-tabs:config.absolutePosition": "Absolute Position",
+  "yacl3.config.hypixel-chat-tabs:config.absolutePosition.desc": "Whether the position should be absolute, or relative to the chat box"
+}

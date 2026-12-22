@@ -1,19 +1,25 @@
 package yellowbirb.hypixelchattabs;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.network.chat.Component;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import yellowbirb.hypixelchattabs.config.YaclIntegration;
 
 public class HypixelChatTabsClient implements ClientModInitializer {
 	public static final String MOD_ID = "hypixel-chat-tabs";
 
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
+	public static final boolean YACL = FabricLoader.getInstance().isModLoaded("yet_another_config_lib_v3");
+
 	public static Tab tab = Tab.ALL;
 
 	@Override
 	public void onInitializeClient() {
+		if (YACL)
+			YaclIntegration.init();
 		LOGGER.info("Hypixel Chat Tabs is initializing :3");
 	}
 
