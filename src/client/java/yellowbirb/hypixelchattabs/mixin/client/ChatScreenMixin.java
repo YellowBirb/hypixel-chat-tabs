@@ -16,6 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import yellowbirb.hypixelchattabs.HypixelChatTabsClient;
 import yellowbirb.hypixelchattabs.HypixelChatTabsClient.Tab;
+import yellowbirb.hypixelchattabs.config.Config;
 
 @Mixin(ChatScreen.class)
 public abstract class ChatScreenMixin extends Screen {
@@ -28,9 +29,23 @@ public abstract class ChatScreenMixin extends Screen {
 
     @Inject(at = @At("TAIL"), method = "init")
     private void onInit(CallbackInfo ci) {
+        final int size = 20;
+        final int spacing = 2;
+
+        Tab[] tabs = Tab.values();
+        Config config = Config.INSTANCE.get();
+
+        int dist = size + spacing;
+        int totalWidth = tabs.length * dist - spacing;
+
+        int x = (int) ((this.width - totalWidth) * (config.horizontalOffset / 100.0));
+        int y = (int) ((this.height - size) * (1.0 - config.verticalOffset / 100.0));
+        if (!config.absolutePosition)
+            y -= ChatComponent.getHeight(minecraft.options.chatHeightFocused().get());
+
         Minecraft client = Minecraft.getInstance();
         ChatComponent hud = client.gui.hud.getChat();
-        for (Tab chatTab : Tab.values()) {
+        for (Tab chatTab : tabs) {
             String message = switch (chatTab) {
                 case ALL -> "A";
                 case PARTY -> "P";
@@ -42,7 +57,7 @@ public abstract class ChatScreenMixin extends Screen {
                 HypixelChatTabsClient.tab = chatTab;
                 hud.rescaleChat();
                 client.schedule(() -> setFocused(input));
-            }).bounds(5 + chatTab.ordinal() * 22, this.height - ChatComponent.getHeight(minecraft.options.chatHeightFocused().get()) - 40 - 20 - 5, 20, 20).build();
+            }).bounds(x + chatTab.ordinal() * dist, y, size, size).build();
 
             addRenderableWidget(tabButton);
         }
